@@ -25,8 +25,9 @@ class TestParsePrice(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_price("-2.00")
 
-    # TODO TEST 1: nonnumeric price (e.g. "hello") must raise ValueError.
-    # Use the other syntax: self.assertRaises(ValueError, parse_price, "hello")
+    def test_nonnumeric_price_raises_callable_form(self):
+        # assertRaises syntax 2: callable form (NO parentheses on parse_price).
+        self.assertRaises(ValueError, parse_price, "hello")
 
 
 class TestSplitBill(unittest.TestCase):
@@ -37,8 +38,10 @@ class TestSplitBill(unittest.TestCase):
         # assertRaises syntax 2: callable form (NO parentheses on split_bill).
         self.assertRaises(ZeroDivisionError, split_bill, "12", "0")
 
-    # TODO TEST 2: negative people (e.g. "-2") raises ValueError.
-    # Use: with self.assertRaises(ValueError): ...
+    def test_negative_people_raises_context_form(self):
+        # assertRaises syntax 1: context-manager form.
+        with self.assertRaises(ValueError):
+            split_bill("12", "-2")
 
 
 class TestBillMessage(unittest.TestCase):
@@ -57,8 +60,10 @@ class TestBillMessage(unittest.TestCase):
             bill_message("12", "0"),
         )
 
-    # TODO TEST 3: "abc" people count should return a string starting
-    # with "Invalid input: ", not raise an uncaught ValueError.
+    def test_nonnumeric_people_becomes_message(self):
+        # The ValueError from int("abc") is caught, not raised.
+        result = bill_message("12", "abc")
+        self.assertTrue(result.startswith("Invalid input: "))
 
 
 if __name__ == "__main__":
