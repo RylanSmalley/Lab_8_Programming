@@ -17,8 +17,10 @@ def parse_price(text: str) -> float:
     ValueError. If the converted price is negative, MANUALLY raise
     ValueError("Price cannot be negative"). Do NOT return None.
     """
-    # TODO 1: convert, validate, and raise ValueError for negative prices.
-    raise NotImplementedError
+    price = float(text)
+    if price < 0:
+        raise ValueError("Price cannot be negative")
+    return price
 
 
 def split_bill(total_text: str, people_text: str) -> float:
@@ -32,8 +34,13 @@ def split_bill(total_text: str, people_text: str) -> float:
 
     Do NOT catch the exceptions here; allow them to reach the caller.
     """
-    # TODO 2: reuse Task 1, validate count, raise on errors, divide.
-    raise NotImplementedError
+    total = parse_price(total_text)
+    count = int(people_text)
+    if count < 0:
+        raise ValueError("People must be positive")
+    if count == 0:
+        raise ZeroDivisionError("Cannot split among zero people")
+    return total / count
 
 
 def bill_message(total_text: str, people_text: str) -> str:
@@ -47,8 +54,13 @@ def bill_message(total_text: str, people_text: str) -> str:
     Use TWO specific except clauses (and 'as exc'). Do NOT use
     'except:' or a generic 'except Exception:' in this function.
     """
-    # TODO 3: try / except ValueError / except ZeroDivisionError.
-    raise NotImplementedError
+    try:
+        share = split_bill(total_text, people_text)
+    except ValueError as exc:
+        return "Invalid input: " + str(exc)
+    except ZeroDivisionError as exc:
+        return "Cannot split bill: " + str(exc)
+    return f"Each person pays ${share:.2f}"
 
 
 def main() -> None:
